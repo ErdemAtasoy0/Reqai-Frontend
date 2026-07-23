@@ -1,0 +1,64 @@
+<div style="padding: 25px; border: 1px solid #e1e8ed; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); max-width: 900px; margin: 20px auto;">
+
+  <!-- Üst Başlık ve Butonlar -->
+  <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #9b59b6; padding-bottom: 15px; margin-bottom: 20px;">
+
+    <!-- Sol Taraf: Başlık -->
+    <h3 style="margin: 0; color: #34495e;">🕰️ Tüm Analiz Geçmişi <span *ngIf="historyList"> (Toplam: {{ historyList.length }})</span></h3>
+
+    <!-- Sağ Taraf: Aksiyon Butonları Grubu -->
+    <div style="display: flex; gap: 12px;">
+
+      <!-- YENİ: Tümünü Sil Butonu (Sadece liste doluysa görünür) -->
+      <button *ngIf="historyList && historyList.length > 0" (click)="deleteAllHistory()" style="background: #e74c3c; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; display: flex; align-items: center; gap: 5px;">
+        🗑️ Tümünü Sil
+      </button>
+
+      <!-- Geri Dön / Yeni Analiz Yap Butonu -->
+      <button (click)="goBack()" style="background: #95a5a6; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s; display: flex; align-items: center; gap: 5px;">
+        🔙 Yeni Analiz Yap
+      </button>
+
+    </div>
+  </div>
+
+  <!-- Eğer Liste Boşsa -->
+  <div *ngIf="historyList.length === 0" style="text-align: center; padding: 40px; color: #e74c3c;">
+    <h2>Henüz hiçbir analiz bulunamadı.</h2>
+  </div>
+
+  <!-- Eğer Veri Varsa Tabloyu Göster -->
+  <div *ngIf="historyList.length > 0">
+    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+      <thead>
+      <tr style="background: #f1f2f6; color: #2f3542;">
+        <th style="padding: 12px; border-bottom: 2px solid #dcdde1;">ID</th>
+        <th style="padding: 12px; border-bottom: 2px solid #dcdde1;">Metin Özeti</th>
+        <th style="padding: 12px; border-bottom: 2px solid #dcdde1;">Görev Sayısı</th>
+        <th style="padding: 12px; border-bottom: 2px solid #dcdde1; text-align: right;">İşlemler</th>
+      </tr>
+      </thead>
+      <tbody>
+      <!-- historyList burada döngüye giriyor -->
+      <tr *ngFor="let item of historyList" style="border-bottom: 1px solid #f1f2f6;">
+        <td style="padding: 12px; color: #34495e; font-weight: bold;">#{{ item.id }}</td>
+        <td style="padding: 12px; color: #7f8c8d; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          {{ item.rawText ? item.rawText : '(Boş metin)' }}
+        </td>
+        <td style="padding: 12px; color: #27ae60; font-weight: bold;">
+          {{ item.tasks?.length || 0 }} Görev
+        </td>
+        <td style="padding: 12px; text-align: right;">
+          <button (click)="viewDetails(item)" style="background: #3498db; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; margin-right: 5px; font-weight: bold;">
+            🔍 İncele
+          </button>
+          <button (click)="deleteItem(item.id)" style="background: #e74c3c; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+            🗑️ Sil
+          </button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
