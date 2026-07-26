@@ -1,0 +1,145 @@
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .header {
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      color: #0f172a;
+    }
+    p {
+      color: #64748b;
+      margin-top: 5px;
+      margin-bottom: 30px;
+    }
+  }
+
+  /* İstatistik Kartları */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+
+    .stat-card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .stat-info {
+        span {
+          font-size: 12px;
+          font-weight: 600;
+          color: #64748b;
+          letter-spacing: 0.5px;
+        }
+        h2 {
+          margin: 5px 0 0 0;
+          font-size: 32px;
+          color: #0f172a;
+        }
+      }
+
+      .icon {
+        font-size: 30px;
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        &.folder { background: #e0f2fe; color: #0284c7; }
+        &.task { background: #f3e8ff; color: #9333ea; }
+        &.alert { background: #fee2e2; color: #dc2626; }
+      }
+    }
+  }
+
+  /* Veri Giriş Alanı (İkili Yan Yana Tasarım) */
+  .input-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 20px;
+
+    .input-box {
+      background: white;
+      border: 2px dashed #cbd5e1;
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      &:hover {
+        border-color: #3b82f6;
+        background-color: #f8fafc;
+      }
+
+      .input-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+      }
+
+      h3 {
+        margin: 0 0 10px 0;
+        color: #0f172a;
+      }
+
+      p {
+        color: #64748b;
+        margin-bottom: 25px;
+      }
+
+      .btn-primary {
+        background-color: #3b82f6;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s;
+
+        &:hover {
+          background-color: #2563eb;
+        }
+
+        &:disabled {
+          background-color: #94a3b8;
+          cursor: not-allowed;
+        }
+      }
+    }
+
+    /* Metin Kutusu İçin Özel Ayarlar */
+    .text-mode {
+      textarea {
+        width: 90%;
+        height: 80px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 15px;
+        resize: none;
+        font-family: inherit;
+        outline: none;
+        transition: border-color 0.3s;
+
+        &:focus {
+          border-color: #3b82f6;
+        }
+      }
+    }
+  }
+}

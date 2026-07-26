@@ -1,64 +1,70 @@
-<!-- Eğer sonuç verisi varsa bu tabloyu göster -->
-<div *ngIf="result && result.tasks" style="padding: 25px; border: 1px solid #e1e8ed; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 6px rgba(0,0,0,0.05); max-width: 800px; margin: 0 auto;">
-
-  <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #2ecc71; padding-bottom: 10px; margin-bottom: 20px;">
-    <h3 style="margin: 0; color: #34495e;">2. Analiz Sonuçları Panosu</h3>
-    <button (click)="goBack()" style="background: #95a5a6; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: 0.3s;">
-      🔙 Yeni Analiz Yap
-    </button>
-  </div>
-
-  <!-- Özet Kartları -->
-  <div style="display: flex; gap: 15px; margin-bottom: 25px;">
-    <div style="flex: 1; padding: 15px; background: #fff5f5; border-left: 4px solid #e74c3c; border-radius: 6px;">
-      <span style="font-size: 0.85rem; color: #7f8c8d; text-transform: uppercase; font-weight: bold;">Öncelik Seviyesi</span><br>
-      <strong style="color: #c0392b; font-size: 1.3rem;">{{ result.tasks.length > 0 ? result.tasks[0].priorityLevel : 'Normal' }}</strong>
+<div class="result-container">
+  <!-- Üst Başlık ve Butonlar -->
+  <div class="result-header">
+    <div class="header-left">
+      <button class="btn-back" (click)="goBack()">← Dashboard'a Dön</button>
+      <h2>📄 Analiz Sonuçları</h2>
     </div>
-    <div style="flex: 1; padding: 15px; background: #f0fdf4; border-left: 4px solid #2ecc71; border-radius: 6px;">
-      <span style="font-size: 0.85rem; color: #7f8c8d; text-transform: uppercase; font-weight: bold;">Tahmini Efor</span><br>
-      <strong style="color: #27ae60; font-size: 1.3rem;">{{ result.tasks.length > 0 ? result.tasks[0].storyPoints : 0 }} Story Points</strong>
+    <div class="header-right">
+      <!-- (click) olayları eklendi -->
+      <button class="btn-export excel" (click)="downloadExcel()">📊 Excel İndir</button>
+      <button class="btn-export pdf" (click)="downloadPDF()">🖨️ PDF İndir</button>
     </div>
   </div>
 
-  <!-- Alt Görevler Tablosu -->
-  <h4 style="color: #2c3e50; margin-bottom: 10px;">Oluşturulan Alt Görevler (Tasks)</h4>
-  <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
-    <thead>
-    <tr style="background: #f1f2f6; color: #2f3542;">
-      <th style="padding: 12px; border-bottom: 2px solid #dcdde1; border-radius: 6px 0 0 0;">Görev Adı</th>
-      <th style="padding: 12px; border-bottom: 2px solid #dcdde1;">Test Senaryosu</th>
-      <th style="padding: 12px; border-bottom: 2px solid #dcdde1; border-radius: 0 6px 0 0;">Durum</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr *ngFor="let task of result.tasks; let i = index">
+  <!-- BÖLÜNMÜŞ EKRAN (SPLIT SCREEN) -->
+  <div class="split-layout">
 
-      <td style="padding: 12px; border-bottom: 1px solid #f1f2f6; color: #34495e;">
-        {{ i + 1 }}. {{ task.title }}
-      </td>
+    <!-- SOL: Orijinal Metin -->
+    <div class="panel left-panel">
+      <h3>Orijinal Doküman Metni</h3>
+      <div class="raw-text-content">
+        {{ documentData?.rawText || 'Metin bulunamadı...' }}
+      </div>
+    </div>
 
-      <td style="padding: 12px; border-bottom: 1px solid #f1f2f6; color: #7f8c8d;">
-        <ng-container *ngIf="task.testScenarios && task.testScenarios.length > 0; else noTests">
-          <div *ngFor="let test of task.testScenarios">
-            - {{ test.description }}
+    <!-- SAĞ: Departmanlara Ayrılmış Görevler -->
+    <div class="panel right-panel">
+      <h3>Yapay Zeka Görev Dağılımı</h3>
+
+      <!-- Departman Döngüsü -->
+      <div class="department-group" *ngFor="let dept of departments">
+        <div class="dept-header">
+          <h4>{{ dept }}</h4>
+          <span class="task-count">{{ groupedTasks[dept].length }} Görev</span>
+        </div>
+
+        <!-- Görev Kartları -->
+        <div class="task-card" *ngFor="let task of groupedTasks[dept]">
+
+          <!-- YENİ EKLENEN KISIM: Departman Etiketi (Badge) ve Başlık -->
+          <div class="task-header">
+            <div class="task-title-area">
+              <span class="dept-tag">🏢 Departman: {{ task.department || 'Genel Görevler' }}</span>
+              <h5>{{ task.title }}</h5>
+            </div>
+
+            <span class="badge" [ngClass]="getPriorityClass(task.priority)">
+              {{ task.priority || 'NORMAL' }}
+            </span>
           </div>
-        </ng-container>
-        <ng-template #noTests>
-          <span style="font-style: italic; color: #bdc3c7;">Test senaryosu yok</span>
-        </ng-template>
-      </td>
 
-      <td style="padding: 12px; border-bottom: 1px solid #f1f2f6;">
-        <span style="background: #ffeaa7; padding: 4px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; color: #d35400;">To Do</span>
-      </td>
+          <p class="task-desc">{{ task.description }}</p>
 
-    </tr>
-    </tbody>
-  </table>
-</div>
+          <!-- Alt Test Senaryoları (Eğer varsa) -->
+          <div class="test-scenarios" *ngIf="task.testScenarios?.length > 0">
+            <strong>Kabul Kriterleri:</strong>
+            <ul>
+              <!-- [object Object] hatasını çözen kısım -->
+              <li *ngFor="let scenario of task.testScenarios">
+                ☑️ {{ scenario.description || scenario.expectedResult || scenario.name || scenario.step || (scenario | json) }}
+              </li>
+            </ul>
+          </div>
+        </div>
 
-<!-- Eğer direkt result sayfasına gelinirse veya veri yoksa gösterilecek ekran -->
-<div *ngIf="!result || !result.tasks" style="text-align: center; padding: 50px; color: #7f8c8d;">
-  <h2>Henüz bir analiz sonucu bulunmuyor.</h2>
-  <button (click)="goBack()" style="margin-top: 15px; background: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer;">Gereksinim Girişine Git</button>
+      </div>
+    </div>
+
+  </div>
 </div>

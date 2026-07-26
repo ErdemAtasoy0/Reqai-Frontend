@@ -1,12 +1,30 @@
-<div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 1100px; margin: 40px auto; padding: 20px; color: #333;">
+<div class="app-layout">
+  <!-- SOL MENÜ (SIDEBAR) -->
+  <aside class="sidebar">
+    <div class="brand">
+      <h2>✨ ReqAI</h2>
+    </div>
 
-  <!-- Sabit Üst Başlık (Her sayfada görünecek) -->
-  <header style="text-align: center; margin-bottom: 40px;">
-    <h1 style="color: #2c3e50; font-size: 2.5rem; margin-bottom: 10px;">🤖 ReqAi - Akıllı Gereksinim Analisti</h1>
-    <p style="color: #7f8c8d; font-size: 1.1rem;">Müşteri taleplerini yapay zeka ile analiz edin, karmaşıklığı hesaplayın ve alt görevlere bölün.</p>
-  </header>
+    <nav class="nav-menu">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-item">
+        <i>📊</i> Dashboard
+      </a>
+      <a routerLink="/history" routerLinkActive="active" class="nav-item">
+        <i>🕒</i> Geçmiş Analizler
+      </a>
+    </nav>
 
-  <!-- Dinamik Sayfa Alanı (Home veya Result bileşenleri burada açılacak) -->
-  <router-outlet></router-outlet>
+    <div class="user-profile">
+      <div class="avatar">EA</div>
+      <div class="user-info">
+        <span class="user-name">Erdem</span>
+        <span class="user-role">Kurucu / Admin</span>
+      </div>
+    </div>
+  </aside>
 
+  <!-- SAĞ İÇERİK ALANI (MAIN CONTENT) -->
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
 </div>
